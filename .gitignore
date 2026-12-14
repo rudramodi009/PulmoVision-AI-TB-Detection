@@ -1,0 +1,17 @@
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.keras/
+.venv/
+venv/
+
+# Large Datasets & Model Checkpoints (excluded to keep repo lightweight)
+dataset/
+models/*.pth
+outputs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

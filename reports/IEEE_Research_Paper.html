@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Automated Tuberculosis Screening and Cavity Detection Using Chest X-Ray Image Analysis</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.62in 0.62in 0.68in 0.62in;
+    }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.5pt;
+      line-height: 1.32;
+      color: #111;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+    }
+    .header-meta {
+      font-size: 8.2pt;
+      color: #444;
+      border-bottom: 0.5pt solid #bbb;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .paper-title {
+      font-size: 19pt;
+      font-weight: normal;
+      text-align: center;
+      line-height: 1.18;
+      margin: 6px 0 12px 0;
+    }
+    .authors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      text-align: center;
+      margin: 0 auto 14px auto;
+      max-width: 94%;
+      font-size: 9pt;
+    }
+    .author-block .name {
+      font-weight: bold;
+      font-size: 9.8pt;
+    }
+    .author-block .affil {
+      font-style: italic;
+      font-size: 8.4pt;
+    }
+    .author-block .email {
+      font-size: 8.2pt;
+      color: #222;
+    }
+    .two-col {
+      column-count: 2;
+      column-gap: 0.24in;
+      text-align: justify;
+    }
+    .abstract-box {
+      margin-bottom: 8px;
+    }
+    .abstract-box strong {
+      font-style: italic;
+    }
+    .keywords-box {
+      margin-bottom: 12px;
+    }
+    .keywords-box strong {
+      font-style: italic;
+    }
+    h2.sec-heading {
+      font-size: 10pt;
+      font-weight: normal;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.4px;
+      margin: 12px 0 6px 0;
+      break-after: avoid;
+    }
+    h3.sub-heading {
+      font-size: 9.5pt;
+      font-style: italic;
+      font-weight: normal;
+      margin: 8px 0 4px 0;
+      break-after: avoid;
+    }
+    p {
+      margin: 0 0 6px 0;
+      text-indent: 1.2em;
+    }
+    p.no-indent {
+      text-indent: 0;
+    }
+    ol, ul {
+      margin: 4px 0 6px 0;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    .fig-box {
+      break-inside: avoid;
+      text-align: center;
+      margin: 8px 0 10px 0;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border: 0.5pt solid #ddd;
+    }
+    .fig-caption {
+      font-size: 8.3pt;
+      margin-top: 3px;
+      text-align: center;
+    }
+    table.ieee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      margin: 6px 0 10px 0;
+      break-inside: avoid;
+    }
+    .table-title {
+      font-size: 8pt;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 8px 0 4px 0;
+      break-after: avoid;
+    }
+    table.ieee-table th, table.ieee-table td {
+      border: 0.6pt solid #333;
+      padding: 3px 4px;
+      text-align: center;
+    }
+    table.ieee-table th {
+      background: #f3f4f6;
+      font-weight: bold;
+    }
+    table.ieee-table td.left {
+      text-align: left;
+    }
+    .eq-box {
+      text-align: center;
+      font-style: italic;
+      margin: 5px 0;
+      font-size: 8.8pt;
+    }
+    .ref-list {
+      font-size: 8pt;
+      line-height: 1.24;
+      padding-left: 0;
+      list-style: none;
+    }
+    .ref-list li {
+      margin-bottom: 4px;
+      padding-left: 22px;
+      text-indent: -22px;
+    }
+    .flowchart-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+    }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 8.2pt;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-meta">
+    <span>Deep Learning for Computer Vision (CSE 473) — IEEE Conference Format</span>
+    <span>December 2026</span>
+  </div>
+
+  <div class="paper-title">
+    Automated Tuberculosis Screening and Cavity Detection Using Chest X-Ray Image Analysis
+  </div>
+
+  <div class="authors-grid">
+    <div class="author-block">
+      <div class="name">Prashant Kumar (Reg. No.: 12324360)</div>
+      <div class="affil">School of Computer Science and Engineering</div>
+      <div class="affil">Lovely Professional University, Punjab, India</div>
+      <div class="email">achintyaatreya3@gmail.com</div>
+    </div>
+    <div class="author-block">
+      <div class="name">Krishabh Raj (Reg. No.: 12319489)</div>
+      <div class="affil">School of Computer Science and Engineering</div>
+      <div class="affil">Lovely Professional University, Punjab, India</div>
+      <div class="email">rajkrishabh89@gmail.com</div>
+    </div>
+    <div class="author-block">
+      <div class="name">Rudra Modi (Reg. No.: 12318743)</div>
+      <div class="affil">School of Computer Science and Engineering</div>
+      <div class="affil">Lovely Professional University, Punjab, India</div>
+      <div class="email">rudramodi3131@gmail.com</div>
+    </div>
+    <div class="author-block">
+      <div class="name">Yukesh Kumar (Reg. No.: 12313569)</div>
+      <div class="affil">School of Computer Science and Engineering</div>
+      <div class="affil">Lovely Professional University, Punjab, India</div>
+      <div class="email">yukeshkumar314@gmail.com</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+
+    <div class="abstract-box">
+      <p class="no-indent"><strong>Abstract—</strong>Pulmonary Tuberculosis (TB) remains one of the leading infectious causes of mortality worldwide, demanding rapid, accessible, and high-sensitivity front-line screening. While Posteroanterior (PA) Chest Radiography (CXR) is the standard diagnostic imaging modality, manual interpretation suffers from inter-observer variability, subtle soft-tissue contrast, and a severe shortage of thoracic radiologists in high-burden regions. Moreover, binary classification alone is clinically insufficient because clinicians require spatial explainability to verify model reasoning and localization of pulmonary cavities—markers of high bacillary load, elevated infectivity, and drug-resistance risk. This paper presents <em>PulmoVision AI</em>, an end-to-end, multi-model deep learning system for automated TB screening, explainable visualization, and cavity segmentation. The proposed pipeline integrates Contrast Limited Adaptive Histogram Equalization (CLAHE) in LAB color space for parenchymal contrast enhancement, a comparative classification stage evaluating a custom 4-stage Convolutional Neural Network (<code>CustomTBNet</code>) trained from scratch against transfer learning with <code>DenseNet-121</code>, Gradient-weighted Class Activation Mapping (Grad-CAM) for visual explainability, and a <code>U-Net</code> encoder-decoder trained with a composite Binary Cross-Entropy and Dice loss for cavity localization. Evaluated on 4,200 real PA chest radiographs (3,500 Normal and 700 TB) using inverse-frequency class weighting (<code>[0.600, 3.005]</code>) on an NVIDIA GeForce RTX 4060 GPU with Mixed Precision (FP16), <code>DenseNet-121</code> achieved <strong>99.84% accuracy</strong>, <strong>100.00% sensitivity</strong>, <strong>99.81% specificity</strong>, <strong>0.995 F1-score</strong>, and <strong>1.000 ROC-AUC</strong> on the unseen 631-image test set, outperforming the <code>CustomTBNet</code> baseline (97.31% accuracy, 92.45% sensitivity, 0.992 ROC-AUC). The U-Net proof-of-concept achieved 0.926 training Dice on synthetic cavity phantoms, and the unified system is deployed via a FastAPI and Tailwind CSS web interface with sub-second GPU inference.</p>
+    </div>
+
+    <div class="keywords-box">
+      <p class="no-indent"><strong>Keywords—</strong>Tuberculosis Screening, Chest X-Ray, DenseNet-121, U-Net, Grad-CAM, CLAHE, Transfer Learning, Explainable AI, FastAPI.</p>
+    </div>
+
+    <h2 class="sec-heading">I. Introduction</h2>
+    <p>Tuberculosis (TB), caused by the airborne pathogen <em>Mycobacterium tuberculosis</em>, continues to impose a severe global health burden, accounting for over 1.3 million deaths annually according to the World Health Organization (WHO) [15]. Early identification, isolation, and initiation of antibiotic therapy for active pulmonary TB cases are critical to interrupting community transmission chains. Posteroanterior (PA) chest radiography (CXR) serves as the primary front-line screening tool because it is rapid, inexpensive, non-invasive, and widely available across clinics. However, radiographic signs of pulmonary TB—such as apical consolidation, patchy nodular infiltrates, fibronodular scarring, pleural effusion, and cavitary lesions—frequently overlap with bacterial pneumonia, fungal infections, or bronchogenic carcinoma, leading to diagnostic delays when experienced thoracic radiologists are scarce.</p>
+    <p>Beyond binary disease detection, identifying <strong>pulmonary cavitation</strong> is of paramount clinical importance. Cavities are thick-walled, gas-filled spaces formed within necrotic (caseous) lung consolidation after liquefied material is expelled through the bronchial tree. Patients presenting with cavitary TB harbor orders-of-magnitude higher sputum bacillary loads, exhibit substantially higher infectivity, and face elevated risk of multidrug-resistant TB (MDR-TB) and treatment relapse. Consequently, an effective computer-aided diagnosis (CAD) system should not operate as an opaque black-box classifier. It must provide: (1) high-sensitivity TB screening that minimizes false negatives, (2) transparent visual explanations confirming that predictions rely on genuine lung pathology rather than scanning borders or text markers, and (3) spatial localization of cavitary lesions.</p>
+    <p>Furthermore, real-world medical datasets frequently exhibit severe class imbalance (healthy radiographs outnumbering diseased scans) and wide exposure variations across X-ray digitizers. To address these challenges holistically, we design, benchmark, and deploy <em>PulmoVision AI</em> with four core contributions:</p>
+    <ol>
+      <li><strong>Medical-Specific Preprocessing:</strong> LAB color-space CLAHE on the Luminance channel paired with border cleaning and orientation-preserving augmentations.</li>
+      <li><strong>Empirical Architectural Comparison:</strong> A head-to-head benchmark between a 4-stage CNN trained from scratch (<code>CustomTBNet</code>) and transfer learning (<code>DenseNet-121</code>) on 4,200 real radiographs with inverse-frequency class weighting.</li>
+      <li><strong>Explainability &amp; Cavity Localization:</strong> Gradient-based visual attribution via Grad-CAM and pixel-level cavity segmentation via U-Net with OpenCV contour bounding-box extraction.</li>
+      <li><strong>Real-Time Clinical Deployment:</strong> A FastAPI REST backend and Tailwind CSS web dashboard delivering sub-second GPU triage and printable diagnostic reports.</li>
+    </ol>
+
+    <h2 class="sec-heading">II. Literature Review</h2>
+    <p>Automated chest radiograph analysis using deep convolutional neural networks (CNNs) has progressed rapidly over the past decade. Lakhani and Sundaram [8] demonstrated one of the earliest successful clinical applications of deep CNNs (AlexNet and GoogLeNet) to classify pulmonary TB on chest radiographs, achieving an area under the ROC curve (AUC) of 0.99 through ensemble transfer learning and radiologist-adjudicated augmentation.</p>
+    <p>Jaeger et al. [4] introduced two foundational public chest X-ray benchmarks—the Shenzhen Hospital (662 images) and Montgomery County (138 images) datasets—enabling reproducible research in computer-aided TB screening and lung field segmentation. Expanding to large-scale multi-label thoracic pathology, Rajpurkar et al. [2] proposed CheXNet, a 121-layer DenseNet [5] trained on over 100,000 frontal chest X-rays (ChestX-ray14), demonstrating radiologist-level pneumonia detection and establishing DenseNet-121 as a gold-standard backbone for chest radiography due to dense multi-scale feature reuse.</p>
+    <p>Rahman et al. [1] curated a comprehensive TB Chest Radiography Database in collaboration with Qatar University and the University of Dhaka, combining NLM, Belarus, and NIAID cohorts, and showed that U-Net lung segmentation paired with DenseNet-201 substantially improved TB classification reliability. Similarly, Pasa et al. [9] proposed lightweight CNN architectures with saliency maps for fast TB screening in resource-constrained clinics.</p>
+    <p>To move beyond whole-image classification labels, Liu et al. [3] introduced the TBX11K dataset containing 11,200 chest X-rays with bounding-box annotations for active and latent TB lesions, highlighting the critical distinction between image-level screening and spatial lesion localization. Hwang et al. [10] validated a deep learning detection algorithm across multi-center clinical cohorts, demonstrating higher sensitivity than non-thoracic physicians. Qin et al. [13] evaluated three commercial AI systems across high-burden screening sites and confirmed strong triage utility aligned with WHO target product profiles [15].</p>
+    <p>In medical image enhancement and interpretability, Zuiderveld [11] formulated Contrast Limited Adaptive Histogram Equalization (CLAHE) to enhance local contrast without amplifying background noise. Selvaraju et al. [7] introduced Grad-CAM, enabling gradient-based visual explanations on convolutional feature maps. For pixel-level biomedical segmentation, Ronneberger et al. [6] proposed U-Net with symmetric skip connections, while Milletari et al. [12] popularized the Dice objective to handle severe foreground-background class imbalance. Hooda et al. [14] further explored deep CNN training strategies on CXR datasets. Table I summarizes the gap between existing approaches and our integrated system.</p>
+
+    <div class="table-title">Table I<br/>Comparative Gap Analysis of Existing TB Screening Approaches</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Contrast Enh.</th>
+          <th>Model Ablation</th>
+          <th>XAI</th>
+          <th>Cavity Seg.</th>
+          <th>Web UI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="left">Lakhani &amp; Sundaram [8]</td><td>No</td><td>AlexNet/GoogLeNet</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td class="left">Pasa et al. [9]</td><td>No</td><td>Custom CNN</td><td>Saliency</td><td>No</td><td>No</td></tr>
+        <tr><td class="left">Rahman et al. [1]</td><td>Aug.</td><td>Multiple CNNs</td><td>Score-CAM</td><td>Lung only</td><td>No</td></tr>
+        <tr><td class="left"><strong>PulmoVision AI (Ours)</strong></td><td><strong>LAB CLAHE</strong></td><td><strong>Custom vs DenseNet</strong></td><td><strong>Grad-CAM</strong></td><td><strong>U-Net + BBox</strong></td><td><strong>FastAPI</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-heading">III. Methodology</h2>
+
+    <h3 class="sub-heading">A. System Architecture &amp; Flowchart</h3>
+    <p>Rather than training a single monolithic network, <em>PulmoVision AI</em> employs a modular four-stage pipeline orchestrated by <code>TBDiagnosticSystem</code>. As illustrated in Fig. 1, every incoming radiograph undergoes standardized preprocessing before branching into parallel classification/explainability and cavity segmentation paths, whose outputs are unified in the FastAPI web dashboard.</p>
+    <div class="fig-box">
+      <svg class="flowchart-svg" viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+        <rect x="45" y="6" width="170" height="30" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+        <text x="130" y="24" text-anchor="middle" font-size="8.8" font-family="Times New Roman">Input PA Chest X-Ray (PNG/JPG)</text>
+        <line x1="130" y1="36" x2="130" y2="52" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <rect x="28" y="54" width="204" height="38" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+        <text x="130" y="70" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">Preprocessing &amp; LAB-Space CLAHE</text>
+        <text x="130" y="83" text-anchor="middle" font-size="7.8" font-family="Times New Roman">L-Channel Equalization + Resize (224/256) + Norm</text>
+
+        <line x1="130" y1="92" x2="68" y2="114" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="130" y1="92" x2="192" y2="114" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <rect x="8" y="116" width="118" height="42" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+        <text x="67" y="133" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">TB Classification</text>
+        <text x="67" y="146" text-anchor="middle" font-size="7.6" font-family="Times New Roman">DenseNet-121 / CustomTBNet</text>
+
+        <rect x="134" y="116" width="118" height="42" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+        <text x="193" y="133" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">Cavity Segmentation</text>
+        <text x="193" y="146" text-anchor="middle" font-size="7.6" font-family="Times New Roman">U-Net (256×256 Mask)</text>
+
+        <line x1="67" y1="158" x2="67" y2="178" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="193" y1="158" x2="193" y2="178" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <rect x="8" y="180" width="118" height="38" rx="4" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.2"/>
+        <text x="67" y="196" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">Explainable AI</text>
+        <text x="67" y="209" text-anchor="middle" font-size="7.6" font-family="Times New Roman">Grad-CAM Jet Overlay</text>
+
+        <rect x="134" y="180" width="118" height="38" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+        <text x="193" y="196" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">Contour Localization</text>
+        <text x="193" y="209" text-anchor="middle" font-size="7.6" font-family="Times New Roman">Bounding Boxes &amp; Area</text>
+
+        <line x1="67" y1="218" x2="130" y2="242" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+        <line x1="193" y1="218" x2="130" y2="242" stroke="#334155" stroke-width="1" marker-end="url(#arrow)"/>
+
+        <rect x="30" y="244" width="200" height="40" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.2"/>
+        <text x="130" y="261" text-anchor="middle" font-size="8.5" font-weight="bold" font-family="Times New Roman">FastAPI &amp; Tailwind Web Dashboard</text>
+        <text x="130" y="274" text-anchor="middle" font-size="7.6" font-family="Times New Roman">TB Score + Overlays + Printable Report</text>
+      </svg>
+      <div class="fig-caption">Fig. 1. End-to-End Multi-Model TB Screening and Cavity Detection Architecture.</div>
+    </div>
+
+    <h3 class="sub-heading">B. Medical Image Preprocessing &amp; Augmentation</h3>
+    <p>Raw chest radiographs exhibit wide dynamic range differences across scanners and frequent black framing margins. Our preprocessing pipeline (<code>src/preprocessing.py</code>) standardizes inputs through four operations:</p>
+    <ol>
+      <li><strong>Border Suppression:</strong> Optional thresholding (<code>tol=15</code>) removes dark scanning borders while verifying that the cropped thoracic region preserves &gt;50% of original height and width.</li>
+      <li><strong>LAB-Space CLAHE:</strong> Global histogram equalization amplifies noise in dark backgrounds. We convert RGB images to perceptual <strong>LAB color space</strong>, apply CLAHE (<code>clipLimit=2.0</code>, <code>tileGridSize=(8,8)</code>) exclusively to the Luminance (<code>L</code>) channel, and convert back to RGB, sharpening lung infiltrates without chromatic distortion.</li>
+      <li><strong>Resizing &amp; Standardization:</strong> Images are downsampled smoothly using pixel-area interpolation (<code>cv2.INTER_AREA</code>) to <code>224×224</code> (classification) or <code>256×256</code> (segmentation) and standardized with ImageNet statistics (<code>mean=[0.485, 0.456, 0.406]</code>, <code>std=[0.229, 0.224, 0.225]</code>).</li>
+      <li><strong>Medical-Safe Augmentation:</strong> Training batches apply random horizontal flips (<em>p</em>=0.5), &plusmn;7&deg; rotations, &plusmn;4% affine translations, 0.95–1.05 scaling, and &plusmn;15% brightness/contrast jitter. Vertical flips are strictly excluded to preserve top-down thoracic anatomy.</li>
+    </ol>
+
+    <h3 class="sub-heading">C. Dataset Curation &amp; Class Imbalance Handling</h3>
+    <p>This study utilizes the real <strong>TB Chest Radiography Database</strong> [1] comprising <strong>4,200 PA chest radiographs</strong>: <strong>3,500 Normal</strong> and <strong>700 Tuberculosis</strong> images. Non-image metadata spreadsheets (<code>Normal.metadata.xlsx</code>, <code>Tuberculosis.metadata.xlsx</code>, <code>README.md.txt</code>) were removed, and images were partitioned via a stratified 70% / 15% / 15% split (seed 42) as detailed in Table II.</p>
+
+    <div class="table-title">Table II<br/>TB Chest Radiography Dataset Partition (Real CXR Cohort)</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Split</th>
+          <th>Normal CXR</th>
+          <th>Tuberculosis CXR</th>
+          <th>Total Images</th>
+          <th>Ratio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="left">Training</td><td>2,450</td><td>489</td><td>2,939</td><td>70%</td></tr>
+        <tr><td class="left">Validation</td><td>525</td><td>105</td><td>630</td><td>15%</td></tr>
+        <tr><td class="left">Testing (Unseen)</td><td>525</td><td>106</td><td>631</td><td>15%</td></tr>
+        <tr><td class="left"><strong>Total</strong></td><td><strong>3,500</strong></td><td><strong>700</strong></td><td><strong>4,200</strong></td><td><strong>100%</strong></td></tr>
+      </tbody>
+    </table>
+
+    <p>Because Normal radiographs outnumber TB radiographs 5:1, we compute inverse-frequency class weights from the training split:</p>
+    <div class="eq-box">w<sub>c</sub> = N<sub>total</sub> / (2 &middot; N<sub>c</sub>) &nbsp;&rArr;&nbsp; w<sub>Normal</sub> = 0.600, &nbsp; w<sub>TB</sub> = 3.005</div>
+    <p>Applying these weights inside <code>CrossEntropyLoss</code> penalizes missed TB cases 5&times; more heavily than false positives, directly optimizing clinical sensitivity.</p>
+
+    <h3 class="sub-heading">D. Deep Learning Models &amp; Mathematical Formulations</h3>
+    <ol>
+      <li><strong><code>CustomTBNet</code> (Baseline CNN):</strong> A 4-stage network trained from scratch (<code>3&rarr;32&rarr;64&rarr;128&rarr;256</code> channels; spatial sizes <code>224&rarr;112&rarr;56&rarr;28&rarr;14</code>). Each <code>ConvBlock</code> applies <code>Conv2d(3&times;3, padding=1, bias=False) &rarr; BatchNorm2d &rarr; ReLU &rarr; MaxPool2d(2)</code>. Instead of flattening <code>50,176</code> features, Global Average Pooling (<code>AdaptiveAvgPool2d((1,1))</code>) summarizes each map to 256 features, followed by <code>Linear(256,128) &rarr; ReLU &rarr; Dropout(0.4) &rarr; Linear(128,2)</code>.</li>
+      <li><strong><code>DenseNet-121</code> (Transfer Learning):</strong> Pretrained ImageNet backbone [5] where layer <em>l</em> receives concatenated feature maps from all preceding layers in its dense block, preserving both fine reticular textures and global consolidation patterns. Its classifier head is replaced with <code>Linear(1024,256) &rarr; BatchNorm1d(256) &rarr; ReLU &rarr; Dropout(0.3) &rarr; Linear(256,2)</code>.</li>
+      <li><strong><code>Grad-CAM</code> (Explainable AI):</strong> Forward and backward PyTorch hooks on <code>features.denseblock4.denselayer16.conv2</code> compute neuron importance weights &alpha;<sub>k</sub><sup>c</sup> from TB class logit <em>y<sup>c</sup></em> and activation maps <em>A<sup>k</sup></em> [7]:
+        <div class="eq-box">&alpha;<sub>k</sub><sup>c</sup> = (1 / Z) &Sigma;<sub>i</sub> &Sigma;<sub>j</sub> (&part;y<sup>c</sup> / &part;A<sub>i,j</sub><sup>k</sup>), &nbsp;&nbsp; L<sub>Grad-CAM</sub><sup>c</sup> = ReLU(&Sigma;<sub>k</sub> &alpha;<sub>k</sub><sup>c</sup> A<sup>k</sup>)</div>
+        The resulting <code>7&times;7</code> map is upsampled to <code>224&times;224</code> and alpha-blended via a Jet colormap.
+      </li>
+      <li><strong><code>U-Net</code> (Cavity Segmentation):</strong> A 4-level symmetric encoder-decoder [6] (<code>64&rarr;512</code> channels) with bilinear upsampling and skip connections, trained using a hybrid Binary Cross-Entropy + Dice Loss [12] to overcome foreground-background imbalance:
+        <div class="eq-box">L<sub>total</sub> = 0.5 &middot; L<sub>BCE</sub> + 0.5 &middot; (1 &minus; Dice), &nbsp;&nbsp; Dice = (2|P &cap; G| + &epsilon;) / (|P| + |G| + &epsilon;)</div>
+        At inference, sigmoid masks (&tau;=0.50) are processed with <code>cv2.findContours</code> and <code>cv2.boundingRect</code> (area &gt; 25 px) to localize cavities.
+      </li>
+    </ol>
+
+    <h3 class="sub-heading">E. Training Protocol &amp; Web Deployment</h3>
+    <p>Both classifiers were trained for 10 epochs (<code>batch_size=32</code>, <code>AdamW</code> with <code>weight_decay=1e-4</code>, <code>ReduceLROnPlateau</code> with factor 0.5 and patience 2) on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM) using PyTorch 2.6 + CUDA 12.4 and Automatic Mixed Precision (FP16 <code>autocast</code> + <code>GradScaler</code>). Learning rates were <code>3e-4</code> for <code>CustomTBNet</code> and <code>1e-4</code> for <code>DenseNet-121</code>. The trained checkpoints are served via a FastAPI backend (<code>backend/server.py</code>) exposing <code>/api/health</code>, <code>/api/models</code>, <code>/api/samples/{id}</code>, and <code>POST /api/predict</code> to a Tailwind CSS clinical dashboard (<code>frontend/index.html</code>).</p>
+
+    <h2 class="sec-heading">IV. Results and Discussion</h2>
+
+    <h3 class="sub-heading">A. Quantitative Test-Set Benchmark</h3>
+    <p>Best validation-loss checkpoints were evaluated on the <strong>631 unseen test radiographs</strong> (525 Normal, 106 TB). Table III reports Accuracy, Sensitivity (Recall), Specificity, Precision, F1-Score, ROC-AUC, and total training time.</p>
+
+    <div class="table-title">Table III<br/>Test-Set Performance Comparison (631 Unseen Radiographs)</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Acc. (%)</th>
+          <th>Sens. (%)</th>
+          <th>Spec. (%)</th>
+          <th>Prec. (%)</th>
+          <th>F1</th>
+          <th>AUC</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">Custom CNN Baseline</td>
+          <td>97.31</td>
+          <td>92.45</td>
+          <td>98.29</td>
+          <td>91.59</td>
+          <td>0.920</td>
+          <td>0.992</td>
+          <td>379.3s</td>
+        </tr>
+        <tr>
+          <td class="left"><strong>DenseNet-121 (Proposed)</strong></td>
+          <td><strong>99.84</strong></td>
+          <td><strong>100.00</strong></td>
+          <td><strong>99.81</strong></td>
+          <td><strong>99.07</strong></td>
+          <td><strong>0.995</strong></td>
+          <td><strong>1.000</strong></td>
+          <td><strong>343.1s</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-heading">B. Training Dynamics &amp; Clinical Analysis</h3>
+    <p><code>DenseNet-121</code> substantially outperformed <code>CustomTBNet</code> across every metric, misclassifying only <strong>1 out of 631</strong> unseen radiographs (524/525 Normal, 106/106 TB) and achieving <strong>100.00% sensitivity</strong> (zero false negatives). In infectious disease screening, 100% sensitivity is paramount because a missed active TB case delays therapy and risks onward transmission. Furthermore, pretrained ImageNet filters enabled <code>DenseNet-121</code> to reach <strong>99.7% validation accuracy</strong> and <strong>1.000 AUC</strong> in Epoch 1, achieving its lowest validation loss of <code>0.0079</code> at Epoch 7 (343.1s total), whereas <code>CustomTBNet</code> exhibited wider validation oscillation (dipping at Epoch 7 before stabilizing at <code>0.0629</code> loss at Epoch 10, 379.3s).</p>
+
+    <h3 class="sub-heading">C. Explainability, Cavity Segmentation &amp; Latency</h3>
+    <p>Because the public TB Chest Radiography Database [1] provides image-level labels without pixel-level cavity masks, the <code>U-Net</code> cavity segmentation branch was validated separately as a proof-of-concept on synthetic cavitary radiograph phantoms, achieving a training Dice coefficient of <strong>0.926</strong> and IoU of <strong>0.863</strong> over 6 epochs. On live end-to-end inference via <code>TBDiagnosticSystem</code> and the FastAPI backend, total GPU latency (CLAHE + DenseNet-121 + Grad-CAM + U-Net) averaged <strong>0.65 seconds</strong> per radiograph, with Grad-CAM heatmaps concentrating on lung parenchymal regions.</p>
+
+    <h3 class="sub-heading">D. Data Visualization</h3>
+    <div class="fig-box">
+      <img src="densenet_training_curves.png" alt="DenseNet-121 Training Curves">
+      <div class="fig-caption">Fig. 2. DenseNet-121 Training and Validation Loss &amp; Accuracy Curves.</div>
+    </div>
+
+    <div class="fig-box">
+      <img src="custom_cnn_training_curves.png" alt="Custom CNN Training Curves">
+      <div class="fig-caption">Fig. 3. Custom CNN Baseline Training and Validation Curves.</div>
+    </div>
+
+    <div class="fig-box">
+      <img src="densenet_confusion_matrix.png" alt="DenseNet-121 Confusion Matrix">
+      <div class="fig-caption">Fig. 4. DenseNet-121 Test-Set Confusion Matrix (631 Radiographs: 524 TN, 1 FP, 0 FN, 106 TP).</div>
+    </div>
+
+    <div class="fig-box">
+      <img src="densenet_roc_curve.png" alt="DenseNet-121 ROC Curve">
+      <div class="fig-caption">Fig. 5. DenseNet-121 Receiver Operating Characteristic (ROC-AUC = 1.000).</div>
+    </div>
+
+    <h2 class="sec-heading">V. Conclusion and Future Scope</h2>
+    <p>This paper presented <em>PulmoVision AI</em>, an automated, explainable deep learning system for pulmonary tuberculosis screening and cavity localization from chest X-rays. By combining LAB-space CLAHE preprocessing, class-weighted <code>DenseNet-121</code> transfer learning, Grad-CAM visual attribution, and <code>U-Net</code> cavity segmentation, the pipeline achieved <strong>99.84% accuracy</strong>, <strong>100.00% sensitivity</strong>, and <strong>1.000 ROC-AUC</strong> on 631 unseen real radiographs, deployed in a sub-second FastAPI clinical web application.</p>
+    <p><strong>Limitations &amp; Future Work:</strong> This system is an academic research prototype and is not clinically validated; negative predictions cannot rule out TB without microbiological testing (e.g., GeneXpert MTB/RIF). Future work will train the U-Net segmentation branch on large-scale expert-annotated cavity datasets (TBX11K [3] and TREAT-MMTB), evaluate cross-hospital generalization across external cohorts (Shenzhen and Montgomery [4]), and add native DICOM ingestion for PACS/EHR integration.</p>
+
+    <h2 class="sec-heading">References</h2>
+    <ul class="ref-list">
+      <li>[1] T. Rahman et al., "Reliable tuberculosis detection using chest X-ray with deep learning, segmentation and visualization," <em>IEEE Access</em>, vol. 8, pp. 191586–191601, 2020.</li>
+      <li>[2] P. Rajpurkar et al., "CheXNet: Radiologist-level pneumonia detection on chest X-rays with deep learning," <em>arXiv preprint arXiv:1711.05225</em>, 2017.</li>
+      <li>[3] Y. Liu et al., "Rethinking computer-aided tuberculosis diagnosis," in <em>Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)</em>, 2020, pp. 2646–2655.</li>
+      <li>[4] S. Jaeger et al., "Two public chest X-ray datasets for computer-aided screening of pulmonary diseases," <em>Quant. Imaging Med. Surg.</em>, vol. 4, no. 6, pp. 475–477, 2014.</li>
+      <li>[5] G. Huang, Z. Liu, L. Van Der Maaten, and K. Q. Weinberger, "Densely connected convolutional networks," in <em>Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)</em>, 2017, pp. 4700–4708.</li>
+      <li>[6] O. Ronneberger, P. Fischer, and T. Brox, "U-Net: Convolutional networks for biomedical image segmentation," in <em>Med. Image Comput. Comput.-Assist. Interv. (MICCAI)</em>, 2015, pp. 234–241.</li>
+      <li>[7] R. R. Selvaraju et al., "Grad-CAM: Visual explanations from deep networks via gradient-based localization," in <em>Proc. IEEE Int. Conf. Comput. Vis. (ICCV)</em>, 2017, pp. 618–626.</li>
+      <li>[8] P. Lakhani and B. Sundaram, "Deep learning at chest radiography: Automated classification of pulmonary tuberculosis by using convolutional neural networks," <em>Radiology</em>, vol. 284, no. 2, pp. 574–582, 2017.</li>
+      <li>[9] F. Pasa, V. Golkov, F. Pfeiffer, D. Cremers, and D. Pfeiffer, "Efficient deep network architectures for fast chest X-ray tuberculosis screening and visualization," <em>Sci. Rep.</em>, vol. 9, no. 1, p. 6268, 2019.</li>
+      <li>[10] E. J. Hwang et al., "Development and validation of a deep learning-based automatic detection algorithm for active pulmonary tuberculosis on chest radiographs," <em>Clin. Infect. Dis.</em>, vol. 69, no. 5, pp. 739–747, 2019.</li>
+      <li>[11] K. Zuiderveld, "Contrast limited adaptive histogram equalization," in <em>Graphics Gems IV</em>, Academic Press, 1994, pp. 474–485.</li>
+      <li>[12] F. Milletari, N. Navab, and S. A. Ahmadi, "V-Net: Fully convolutional neural networks for volumetric medical image segmentation," in <em>Proc. Int. Conf. 3D Vision (3DV)</em>, 2016, pp. 565–571.</li>
+      <li>[13] Z. Z. Qin et al., "Using artificial intelligence to read chest radiographs for tuberculosis detection: A multi-site evaluation of the diagnostic accuracy of three deep learning systems," <em>Sci. Rep.</em>, vol. 9, no. 1, p. 15000, 2019.</li>
+      <li>[14] R. Hooda, S. Sofat, S. Kaur, A. Mittal, and F. Meriaudeau, "Deep-learning: A potential method for tuberculosis detection using chest radiography," in <em>Proc. IEEE Int. Conf. Signal Process., Comput. Control (ISPCC)</em>, 2017, pp. 497–502.</li>
+      <li>[15] World Health Organization, <em>WHO Consolidated Guidelines on Tuberculosis. Module 2: Screening – Systematic Screening for Tuberculosis Disease</em>, Geneva: WHO, 2021.</li>
+    </ul>
+
+  </div>
+</body>
+</html>
